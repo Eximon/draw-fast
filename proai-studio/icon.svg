@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="ProAI">
+  <rect width="192" height="192" rx="42" fill="#131618"/>
+  <rect x="18" y="18" width="156" height="156" rx="32" fill="#1c2123" stroke="#343d3e" stroke-width="2"/>
+  <path d="M62 132V60h34a26 26 0 0 1 0 52H80" fill="none" stroke="#a9dfc8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="126" r="10" fill="#8ccdb6"/>
+</svg>
