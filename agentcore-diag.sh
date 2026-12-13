@@ -22,7 +22,7 @@ echo "  termux: ${TERMUX_VERSION:-?} | arch $(uname -m) | kernel $(uname -r)"
 hdr "RESOURCES"
 MT=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo); MA=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 SW=$(awk '/SwapFree/{print int($2/1024)}' /proc/meminfo)
-echo "  RAM: ${MA}/${MT} MB free | swap free ${SW} MB | cores $(nproc) | load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "  RAM: ${MA}/${MT} MB free | swap free ${SW} MB | cores $(nproc) | load $(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || echo n/a)"
 echo "  storage \$HOME: $(df -h "$HOME" | awk 'NR==2{print $4" free of "$2}')"
 if has termux-battery-status; then
   B=$(T termux-battery-status 8)
@@ -36,7 +36,7 @@ for t in python node npm git clang make cmake rustc go java javac kotlinc gradle
   has $t && ok "$t" "$(ver "$( [ $t = go ] && echo "go version" || echo "$t --version")")" || no "$t" "missing"; done
 
 hdr "ANDROID CONTROL (no root)"
-for t in termux-api-start termux-notification-list termux-screenshot termux-clipboard-get termux-tts-speak termux-speech-to-text; do
+for t in termux-api-start termux-notification-list termux-clipboard-get termux-tts-speak termux-speech-to-text; do
   has $t && ok "$t" "present" || no "$t" "missing (pkg install termux-api + Termux:API app)"; done
 if has rish; then
   R=$(T "rish -c id" 6); echo "$R" | grep -q 'uid=2000' && ok "Shizuku/rish" "shell uid OK -> input/screencap/uiautomator usable" || no "Shizuku/rish" "rish present but not authorized/running"
