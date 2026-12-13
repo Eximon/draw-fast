@@ -85,3 +85,10 @@ has rish || echo "  ! No Shizuku bridge: phone control blocked"
 [ -z "$ROOTS" ] && echo "  ! AgentCore dir not located: pass path manually: AC_DIR=... bash $0"
 echo "  report: $OUT"
 } 2>&1 | tee "$OUT"
+
+# Optional: upload report as a SECRET gist if gh is logged in (one-time: pkg install gh && gh auth login)
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  URL=$(gh gist create --secret --desc "AgentCore diag $(date +%F_%H%M)" "$OUT" 2>/dev/null) && echo "GIST: $URL" || echo "gist upload failed"
+else
+  echo "gist skipped: run 'pkg install gh' then 'gh auth login' once"
+fi

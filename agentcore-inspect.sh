@@ -63,3 +63,10 @@ T "adb shell dumpsys thermalservice | grep -iE 'Thermal Status|mValue' | head -6
 T "adb shell cat /proc/loadavg" 4 | sed 's/^/  loadavg(adb): /'
 } 2>&1 | sed -E "$MASK" | tee "$OUT"
 echo "saved: $OUT"
+
+# Optional: upload report as a SECRET gist if gh is logged in (one-time: pkg install gh && gh auth login)
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  URL=$(gh gist create --secret --desc "AgentCore inspect $(date +%F_%H%M)" "$OUT" 2>/dev/null) && echo "GIST: $URL" || echo "gist upload failed"
+else
+  echo "gist skipped: run 'pkg install gh' then 'gh auth login' once"
+fi
